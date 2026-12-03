@@ -32,7 +32,7 @@ simulador/
     infrastructure/repositorio.py # escenario_simulacion, falla_inyectada
     infrastructure/clientes.py    # ingesta y reloj por HTTP
     api/
-servicios/planificador/   # Sprint 2. No está en la Tabla 19: anotar la desviación
+servicios/planificador/   # Sprint 2. En la Tabla 19 corregida (2026-12-03)
 ```
 
 La Tabla 19 pone el reloj virtual dentro de `simulador/`; se respeta, pero son dos contenedores porque el reloj debe existir en producción sin el simulador (RNF-04).

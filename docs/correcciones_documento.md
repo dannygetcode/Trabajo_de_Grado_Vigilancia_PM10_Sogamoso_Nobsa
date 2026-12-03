@@ -2,6 +2,23 @@
 
 Lista viva de lo que hay que cambiar en `docs/archivos/Trabajo_de_Grado_Vigilancia_PM10_Sogamoso_Nobsa.docx` para que coincida con las decisiones de diseño. Se aplican juntas al cierre del Sprint 0 y después se regenera `docs/tesis/` con `tools/docx_a_conocimiento.py`.
 
+## Estado (2026-12-03)
+
+**Aplicadas en el Word:** 1 a 24, 26 y 27. La 28 ya estaba hecha en el repositorio (S0-2). **Pendiente:** 25 (falta el Capítulo IV; se resuelve al escribirlo, no renumerando).
+
+Cómo quedó cada una, por si el jurado o la asesora preguntan:
+
+- 1, 3, 4 y 9: 3.6.7 pasa a tres párrafos (contenedores; base, modelos, integración continua y correo; planes gratuitos y entorno de referencia).
+- 2 y 6: Figuras 43 y 42 redibujadas con el mismo estilo. La 42 incluye ISesión, IAdministración, IControlSimulación, la conexión del simulador a PostgreSQL y el marco punteado del núcleo.
+- 5 y 23: dos frases nuevas en el último párrafo de 3.6.6; la de CU-13, CU-14 y CU-15 en el penúltimo.
+- 7 y 8: columna Verificación de la Tabla 16.
+- 10 a 13: Tabla 19 con 15 filas.
+- 14, 16 y 17: dos párrafos nuevos en 3.6.9. El permiso `consultar_red` del coordinador se explica allí y en la precondición de CU-04, sin tocar el listado de `db/10`, que sigue igual al del repositorio.
+- 15: 3.6.8 dice 25 tablas, la Tabla 18 tiene la fila `informe_archivo` y la Figura 46 dibuja la tabla con `informe_id` como FK única.
+- 18 a 22: textos de las Figuras 32, 17, 10 y 8, y flujo 2c de CU-02.
+- 24: flujo 4b de CU-01.
+- 26 y 27: Tabla 5 y párrafo de 3.2.1.
+
 Prioridad: **A** contradice una decisión tomada y el jurado lo vería; **B** vacío o ambigüedad que el código ya resolvió; **C** forma.
 
 ## Arquitectura y despliegue (ADR-0001 y ADR-0003)

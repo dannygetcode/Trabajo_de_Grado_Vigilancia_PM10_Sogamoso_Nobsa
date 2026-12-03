@@ -41,7 +41,7 @@ El documento fija PostgreSQL, contenedores, un único archivo de orquestación, 
 
 ### Autenticación y dónde vive
 
-La Figura 42 no dibuja ninguna interfaz para CU-13, CU-14 ni CU-15. Se decide:
+La versión original de la Figura 42 no dibujaba ninguna interfaz para CU-13, CU-14 ni CU-15; la corregida (2026-12-03) ya incluye ISesión, IAdministración e IControlSimulación. Se decide:
 
 - **El servicio de ingesta emite los tokens** (`POST /v1/sesiones`) y, desde el Sprint 2, administra usuarios y la red de monitoreo. Es el único que usa la llave privada. No se crea un servicio de seguridad aparte: la Tabla 19 y la Figura 42 tienen cuatro servicios de negocio.
 - **Los demás verifican la firma con la llave pública**, sin llamar a nadie. Se elige firma asimétrica (RS256) y no un secreto compartido (HS256) porque el simulador y el pronóstico corren en otros contenedores: con HS256, quien verifica también puede firmar, y un simulador comprometido podría fabricarse un token de administrador. En la nube, la llave privada solo se configura en el contenedor `nucleo`.

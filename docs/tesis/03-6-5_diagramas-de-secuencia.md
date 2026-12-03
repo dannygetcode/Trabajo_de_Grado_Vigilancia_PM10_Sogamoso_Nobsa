@@ -20,7 +20,7 @@ En la Figura 31, el fragmento alternativo separa el lote mal formado, que recibe
 
 Fuente: Elaboración propia.
 
-La Figura 32 muestra el orden de las reglas, que es rango físico, mantenimiento, valor repetido durante seis horas, cambio brusco y comparación entre estaciones. El fragmento alternativo asigna la bandera según el tipo de regla que falla.
+La Figura 32 muestra el orden de las reglas, que es rango físico, mantenimiento, valor repetido durante seis horas, cambio brusco y comparación entre estaciones. El fragmento alternativo asigna la bandera según el tipo de regla que falla. Las reglas de rango físico y de mantenimiento son críticas y dejan la medición en INVALIDO. Las de valor repetido, cambio brusco y comparación entre estaciones son de advertencia y la dejan en SOSPECHOSO. Una medición que llega sin valor queda en INVALIDO.
 
 **Figura** **32.** *Diagrama de secuencia del proceso P-03 Validación automática*
 

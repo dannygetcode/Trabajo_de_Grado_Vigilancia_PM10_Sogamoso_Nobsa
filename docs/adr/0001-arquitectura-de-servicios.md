@@ -4,6 +4,7 @@
 - Fecha: 2026-11-15
 - Sprint: 0
 - Relacionado: 3.6.6, 3.6.7, 3.6.8, 3.6.9; RNF-04, RNF-08, RNF-09, RNF-15, RNF-16, RNF-18, RNF-20; ADR-0002, ADR-0003
+- Actualización 2026-12-03: el Word ya recoge esta decisión (3.6.6, 3.6.7, Figuras 42 y 43, Tabla 19 y 3.6.9). Las menciones a la versión anterior del documento quedan como registro de por qué se decidió.
 
 ## Contexto
 

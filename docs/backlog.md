@@ -601,7 +601,7 @@ Como coordinador quiero el informe mensual hecho a partir de los datos validados
 - [ ] Incluye datos validados, promedios, excedencias, representatividad y declaratorias, con tablas y gráficas.
 - [ ] Si quedan datos pendientes de revisión en el periodo, lo advierte antes de generar (2a).
 - [ ] Usa solo datos de `v_medicion_valida`.
-- [ ] El PDF se guarda en la base (`informe_archivo`, `db/12`), no en disco: los contenedores gratuitos no tienen disco persistente (ADR-0003).
+- [ ] El PDF se guarda en la base (`informe_archivo`, `db/12`), no en disco: los contenedores gratuitos no tienen disco persistente (ADR-0003). Columnas según la Figura 46 corregida: `id`, `informe_id` (FK única a `informe`), `contenido BYTEA`, `tamano_bytes`, `creado_en`.
 
 ### HU-49 · Aprobar o devolver el informe
 `RF-11 · CU-10 (5, 6) · servicios/notificaciones, web · 2 pts · Opus`
@@ -702,6 +702,8 @@ Como administrador quiero poder recuperar la base de datos.
 ---
 
 ## Interpretaciones que conviene confirmar con el documento
+
+Incorporadas al Word el 2026-12-03 (correcciones 17 a 22 de `docs/correcciones_documento.md`). Ya no son supuestos: el documento las dice.
 
 | Historia | El documento dice | Se asumió |
 |---|---|---|

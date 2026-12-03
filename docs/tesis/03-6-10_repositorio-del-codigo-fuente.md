@@ -9,15 +9,20 @@ El código fuente se aloja en un repositorio público de GitHub, disponible en h
 |                           |                                                                                              |            |
 | ------------------------- | -------------------------------------------------------------------------------------------- | ---------- |
 | **Carpeta**               | **Contenido**                                                                                | **Sprint** |
-| db/                       | Scripts SQL 01 a 10 del esquema y datos iniciales                                            | 0 y 1      |
-| docs/                     | Documento del trabajo de grado, fuentes de los diagramas UML y manuales técnico y de usuario | Todos      |
-| simulador/                | Simulador de estaciones, reloj virtual y escenarios de fallas                                | 1          |
-| servicios/ingesta/        | Servicio de ingesta y validación con su cola de revisión                                     | 1 y 2      |
-| servicios/normativo/      | Agregación, evaluación normativa y declaratorias                                             | 3          |
-| servicios/pronostico/     | Entrenamiento con CRISP-DM, registro de versiones y pronóstico diario                        | 4          |
-| servicios/notificaciones/ | Correos e informes en PDF                                                                    | 5          |
-| web/                      | Interfaz web interna y vista pública                                                         | 2 a 5      |
-| infra/                    | Archivos de contenedores y de orquestación                                                   | 6          |
-| tests/                    | Pruebas automatizadas unitarias, de integración y de fuga temporal                           | Todos      |
+| db/ | Scripts SQL 01 a 12 del esquema, datos iniciales, roles por servicio y archivo de informes | 0, 1 y 5 |
+| docs/ | Documento del trabajo de grado, fuentes de los diagramas UML y manuales técnico y de usuario | Todos |
+| simulador/ | Dos paquetes: reloj/, el reloj virtual que se ejecuta en el contenedor núcleo, y estaciones/, el simulador de estaciones con sus escenarios de fallas, en su propio contenedor | 1 |
+| servicios/comun/ | Código compartido: cliente del reloj, verificación de tokens y formato de errores | 1 |
+| servicios/nucleo/ | Composición de los servicios que se ejecutan en el contenedor principal | 1 |
+| servicios/planificador/ | Planificador común de los procesos periódicos | 2 |
+| servicios/ingesta/ | Servicio de ingesta y validación con su cola de revisión | 1 y 2 |
+| servicios/normativo/ | Agregación, evaluación normativa y declaratorias | 3 |
+| servicios/pronostico/ | Entrenamiento con CRISP-DM, registro de versiones y pronóstico diario | 4 |
+| servicios/notificaciones/ | Correos e informes en PDF | 5 |
+| web/ | Interfaz web interna y vista pública | 2 a 5 |
+| infra/ | Archivos de contenedores y de orquestación | 0 a 6 |
+| tests/ | Pruebas automatizadas unitarias, de integración y de fuga temporal | Todos |
+| tools/ | Herramientas de datos, de la base de datos y de llaves | Todos |
+| .github/ | Integración continua y copias de seguridad | Todos |
 
 Fuente: Elaboración propia.

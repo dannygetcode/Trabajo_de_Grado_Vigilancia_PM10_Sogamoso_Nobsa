@@ -8,7 +8,7 @@ Contratos de diseño en OpenAPI 3.1 (RNF-09). El OpenAPI que genera cada servici
 | `ingesta.yaml` | IRecepción y sesiones | Servicio de ingesta (contenedor `nucleo`) | Simulador o fuente real; web | 1 (crece en el 2) |
 | `simulador.yaml` | Control de la simulación (CU-14) | Simulador (contenedor propio) | Web (administrador) | 1 |
 
-La Figura 42 no dibuja interfaces para CU-13, CU-14 ni CU-15. Las sesiones y el control de la simulación de estos archivos cubren ese vacío (ADR-0002).
+La Figura 42 corregida (2026-12-03) dibuja estas interfaces como ISesión e IAdministración en la ingesta e IControlSimulación en el simulador, que corresponden a las sesiones de `ingesta.yaml` y al control de `simulador.yaml` (ADR-0002).
 
 ## Quién llama a quién en el Sprint 1
 

@@ -5,7 +5,7 @@ Trabajo de grado de Ingeniería de Software, UMB. Un solo autor. Scrum con sprin
 
 ## Cómo cargar contexto (ahorro de tokens)
 
-1. Lee `docs/ESTADO.md`: en qué sprint vamos, qué está hecho y qué sigue.
+1. Lee `docs/ESTADO.md`: en qué sprint vamos, qué está hecho y qué sigue. La versión corta, en orden, está en `docs/PROXIMOS_PASOS.md`.
 2. Lee `docs/MAPA.md`: índice de todo el documento con el peso en tokens de cada sección.
 3. Decisiones de arquitectura: `docs/adr/` (0001 servicios y contenedores, 0002 stack, 0003 despliegue gratuito). Abre solo las secciones de `docs/tesis/` que la tarea necesita. Para requisitos: `03-6-1`. Para arquitectura: `03-6-6` y `03-6-7`. Para datos: `03-6-8` y `db/`.
 4. Para saber qué RF va en qué servicio, carpeta, tabla y sprint: `docs/TRAZABILIDAD.md`.
@@ -23,14 +23,16 @@ No abras el `.docx` de `docs/archivos/`. No leas las imágenes de `docs/diagrama
 - Servicios con responsabilidad acotada y API documentada con OpenAPI (RNF-09): ingesta y validación, normativo, pronóstico, notificaciones e informes.
 - Simulador de estaciones como adaptador de entrada (RNF-04): reproduce datos históricos con reloj virtual e inyecta fallas.
 - Planificador común y servicio de reloj: todos los servicios toman la hora del reloj, nunca de `now()` del sistema.
-- PostgreSQL, esquema `svca`, 24 tablas (`db/01` a `db/10`). Contenedores y un único archivo de orquestación (RNF-08, RNF-20).
+- PostgreSQL, esquema `svca`, 24 tablas hoy (`db/01` a `db/10`); 25 cuando entre `db/12` (`informe_archivo`, Sprint 5). `db/11` agrega los roles por servicio (HU-06). Contenedores y un único archivo de orquestación (RNF-08, RNF-20).
 - Servicio no es contenedor (ADR-0001): tres imágenes, `nucleo` (reloj, planificador, ingesta, normativo, notificaciones), `pronostico` y `simulador`. Un servicio nunca importa a otro: se hablan por su contrato HTTP, también dentro del núcleo. Solo `servicios/nucleo/` compone.
 - Nube gratuita (ADR-0003): Render, Neon, Brevo por API, GitHub Actions. Sin disco, sin SMTP saliente, 512 MB por contenedor, 1 GB de base; los contenedores se duermen sin tráfico.
 - Dentro de cada servicio: capas `domain/` (sin dependencias externas), `application/` (casos de uso), `infrastructure/` (BD, HTTP, modelo), `api/`. Las dependencias apuntan hacia `domain`.
 
 ## Estructura (Tabla 19)
 
-`db/` `docs/` `simulador/` `servicios/{ingesta,normativo,pronostico,notificaciones}/` `web/` `infra/` `tests/` `tools/`
+`db/` `docs/` `simulador/{reloj,estaciones}/` `servicios/{comun,nucleo,planificador,ingesta,normativo,pronostico,notificaciones}/` `web/` `infra/` `tests/` `tools/` `.github/`
+
+Qué hacer a continuación: `docs/PROXIMOS_PASOS.md`.
 
 ## Restricción de costo
 
