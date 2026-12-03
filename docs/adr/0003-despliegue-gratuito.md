@@ -4,6 +4,7 @@
 - Fecha: 2026-11-15
 - Sprint: 0 (cierra la decisión abierta "proveedor de nube", que estaba prevista para el Sprint 6)
 - Relacionado: 3.6.7, Figura 43; RNF-08, RNF-16, RNF-17, RNF-20; RNF-01, RNF-10, RNF-11; ADR-0001, ADR-0002
+- Actualización 2026-12-03: el Word ya recoge esta decisión (3.6.7, Figura 43, Tabla 16, 3.6.8 y Figura 46 con `informe_archivo`). Las menciones a la versión anterior del documento quedan como registro de por qué se decidió.
 
 ## Contexto
 
