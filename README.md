@@ -63,24 +63,13 @@ El sistema tiene siete servicios con responsabilidad acotada y contrato OpenAPI 
 | `pronostico` | Pronóstico diario | Puede detenerse sin afectar al resto (RNF-15) |
 | `simulador` | Simulador de estaciones | Fuente de datos sustituible por una real (RNF-04) |
 
-```mermaid
-flowchart LR
-  U([Navegador]) -- HTTPS --> W[Sitio estático<br/>web interna y vista pública]
-  U -- "HTTPS + CORS" --> N
-  U -- "HTTPS + CORS" --> P
-  subgraph Plataforma de contenedores
-    N[nucleo<br/>reloj · planificador · ingesta<br/>normativo · notificaciones]
-    P[pronostico]
-    S[simulador]
-  end
-  S -- "HTTPS: lotes y reloj" --> N
-  N -- "HTTPS: pronóstico diario" --> P
-  P -- "HTTPS: propuesta" --> N
-  N & P & S -- "SQL con TLS" --> D[(PostgreSQL 16<br/>esquema svca)]
-  N -- "HTTPS (API)" --> C[Servicio de correo]
-  P -- HTTPS --> R[Repositorio de modelos<br/>GitHub Releases + SHA-256]
-  G[Integración continua] -- "pruebas, despliegue y copias" --> D
-```
+**Diagrama de distribución** (Figura 43 del documento). Muestra los nodos donde corre el sistema y cómo se comunican.
+
+![Figura 43. Diagrama de distribución](docs/diagramas/fig-43-diagrama-de-distribucion.png)
+
+**Diagrama de componentes** (Figura 42 del documento). Muestra las interfaces de cada servicio. El marco punteado agrupa los servicios del contenedor `nucleo`.
+
+![Figura 42. Diagrama de componentes](docs/diagramas/fig-42-diagrama-de-componentes.png)
 
 Cuatro reglas sostienen el diseño y CI las comprueba en cada cambio.
 
@@ -89,7 +78,7 @@ Cuatro reglas sostienen el diseño y CI las comprueba en cada cambio.
 - **La hora la da el reloj.** Ningún servicio usa la hora del sistema. Una regla de ruff prohíbe `datetime.now()` y similares. La única excepción es el vencimiento de las sesiones.
 - **El dato crudo es inmutable.** Un disparador impide modificar `medicion.valor_crudo` (RF-04) y la vista `v_medicion_valida` entrega el dato corregido cuando hay revisión.
 
-Los diagramas del documento están en [`docs/diagramas/`](docs/diagramas/), entre ellos el de componentes ([Figura 42](docs/diagramas/fig-42-diagrama-de-componentes.png)) y el de distribución ([Figura 43](docs/diagramas/fig-43-diagrama-de-distribucion.png)).
+Los 46 diagramas del documento (casos de uso, clases, estados, colaboración, secuencia, componentes, distribución y entidad relación) están en [`docs/diagramas/`](docs/diagramas/). El modelo de datos de difusión y seguridad, con la tabla `informe_archivo`, es la [Figura 46](docs/diagramas/fig-46-diagrama-entidad-relacion-de-difusion-y-segurida.png).
 
 ## Tecnologías
 
