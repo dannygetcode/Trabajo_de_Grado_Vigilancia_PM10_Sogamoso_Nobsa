@@ -24,14 +24,17 @@ Entregable según la Tabla 5: perfil de calidad de los datos, backlog priorizado
 - [x] Plan `docs/planes/reloj-virtual.md`: máquina de estados del reloj, barrera, bucle de reproducción, recuperación ante caídas y planificador (HU-01 a HU-03, HU-12 a HU-14, HU-16).
 - [x] Plan `docs/planes/autenticacion.md`: llaves, token, inicio de sesión con bloqueo, cuentas de servicio, formato de errores (HU-04, HU-05).
 - [x] `.gitignore` excluye `infra/secretos/` y `*.pem`.
+- [x] **Correcciones del Word aplicadas (2026-12-03).** Las 27 correcciones de `docs/correcciones_documento.md` que tocan el documento, salvo la 25 (falta el Capítulo IV). Figuras 42, 43 y 46 redibujadas con el mismo estilo; texto de 3.2.1, 3.6.3, 3.6.5 a 3.6.10; Tablas 5, 16, 18 y 19; CU-01, CU-02 y CU-04 del Anexo A. El `.docx` corregido está en `docs/archivos/` y en la carpeta `correcciones/` del autor. `docs/tesis/` se actualizó a mano en las secciones afectadas (ver Siguiente) y las tres figuras se copiaron a `docs/diagramas/`.
 - [x] Perfil de calidad de los datos (`docs/datos/perfil_calidad.md`, generado por `tools/perfil_datos.py`) y archivos normalizados en `data/processed/` (`historico_normalizado.csv`: PM10 y PM2.5, 257.845 filas, lo que reproduce el simulador; `meteorologia_normalizada.csv`: 1.323.880 filas, para el Sprint 4). Sin duplicados, máximo dos decimales, 8.529 valores con separador de miles (CO y RUVb) que el normalizador limpia sin cambiar dígitos. Completitud de PM10 entre 53 % y 95 % por estación y año.
 
 ### Siguiente
-- [ ] (Autor) Revisar los tres ADR y las interpretaciones del final de `docs/backlog.md`; validar las prioridades con la asesora. En especial ADR-0001: se aparta de la Figura 43 (correcciones 1 a 5 de `docs/correcciones_documento.md`).
-- [ ] (Autor) Publicar la rama `sprint-0/estructura` (`git push -u origin sprint-0/estructura`) y abrir el PR a `main`. CI corre por primera vez ahí; adjuntar la ejecución en verde y la prueba en rojo de la tarea 8. El plan pedía un PR por bloque (A a D), pero los commits ya están separados por tarea y basta un PR.
+- [ ] (Autor) Revisar los tres ADR y las interpretaciones del final de `docs/backlog.md`; validar las prioridades con la asesora. La Figura 43 y el texto de 3.6.7 ya recogen ADR-0001 y ADR-0003.
+- [x] (Autor) Rama publicada, CI en verde en GitHub (2026-11-16) y PR #1 fusionado en `main`. Queda como registro lo que se pedía: Publicar la rama `sprint-0/estructura` (`git push -u origin sprint-0/estructura`) y abrir el PR a `main`. CI corre por primera vez ahí; adjuntar la ejecución en verde y la prueba en rojo de la tarea 8. El plan pedía un PR por bloque (A a D), pero los commits ya están separados por tarea y basta un PR.
 - [ ] (Autor) Abrir <http://localhost:8080> con el compose levantado y confirmar que los tres servicios aparecen "en línea".
 - [ ] (Autor) Crear las cuentas de Neon, Render y Brevo siguiendo `docs/manuales/despliegue.md`. Comprobar que ninguna pide tarjeta y que los límites coinciden con ADR-0003. Anotar aquí las URL públicas.
-- [ ] (Autor) Aplicar al Word las correcciones de prioridad A y regenerar `docs/tesis/`.
+- [x] Aplicar al Word las correcciones (todas menos la 25). Ver `docs/correcciones_documento.md`, sección Estado.
+- [ ] (Autor) Regenerar `docs/tesis/` y `docs/MAPA.md` con `tools/docx_a_conocimiento.py` en el equipo del autor. En la nube solo había pandoc 3.1.3, que pierde los números de los pies de tabla y no extrae las figuras; por eso las secciones afectadas se actualizaron a mano con el mismo texto del Word. La regeneración debe dejar el mismo contenido; si el diff muestra cambios de texto, manda el Word.
+- [ ] (Autor) Revisar en Word las Figuras 42, 43 y 46 redibujadas y el resaltado amarillo del título 3.6.7 (venía del original; no se quitó).
 - [ ] Crear los Issues en GitHub a partir de `docs/backlog.md`. No se hizo: `gh` no está instalado en este equipo. Con `gh` instalado y autenticado se generan desde el backlog (un Issue por historia, etiqueta por sprint).
 - [x] (Opus) Ejecutar `docs/planes/sprint-0-construccion.md` en la rama `sprint-0/estructura`. `[~]` = hecho en local, falta un paso del autor:
   - [x] 1. Árbol y workspace de uv: nueve paquetes (`svca-comun`, `-reloj`, `-ingesta`, `-normativo`, `-notificaciones`, `-planificador`, `-pronostico`, `-simulador`, `-nucleo`), backend `uv_build`, `uv.lock` en la raíz, `.python-version` 3.13 y `.gitattributes` con fin de línea LF.
@@ -67,12 +70,15 @@ Entregable según la Tabla 5: perfil de calidad de los datos, backlog priorizado
 - **RF-12 (exportación)** va en el servicio de ingesta. **RF-14** empieza en el Sprint 1 (tokens) y sigue en el 2 (usuarios y web). **RF-15** se reparte: red en ingesta (Sprint 3), parámetros en normativo (Sprint 3), contactos en notificaciones (Sprint 5).
 
 ## Desviaciones respecto al documento
+
+Desde el 2026-12-03 el Word ya dice lo siguiente, así que estos puntos dejan de ser desviaciones y quedan como registro: `db/11` y `db/12`, las carpetas nuevas de la Tabla 19, los tres contenedores, el correo por API con redirección, los modelos en GitHub Releases y la Figura 42 con las interfaces del simulador y su conexión a PostgreSQL. Siguen siendo desviaciones reales: el arranque con fábrica, la ampliación de `/v1/salud`, `tools/__init__.py` y la ausencia de proxy (el Word no lo menciona).
+
 - `db/11_roles_servicios.sql` (previsto, HU-06): script nuevo fuera de los 01 a 10 de la sección 3.6.9. Crea los roles de PostgreSQL por servicio, el rol de aplicación `SIMULADOR` y agrega `consultar_red` al rol `COORDINADOR`.
 - `servicios/comun/`, `servicios/planificador/` y `servicios/nucleo/` (previstos): no aparecen en la Tabla 19. El reloj va en `simulador/reloj/` y se ejecuta dentro del contenedor `nucleo`; el simulador va en `simulador/estaciones/`, en su propio contenedor.
 - **Tres contenedores en lugar de uno por servicio** (Figura 43, 3.6.7). Motivo: costo cero permanente (ADR-0001, ADR-0003).
 - **Sin proxy de entrada**: la web es un sitio estático y las APIs usan CORS (ADR-0002).
 - **Correo en la nube por API HTTPS y con redirección a un buzón de prueba**, no por SMTP a un servidor de captura; Mailpit se mantiene en local y CI (ADR-0003).
-- `db/12` (previsto, Sprint 5): tabla `informe_archivo` para guardar el PDF en la base; el modelo pasa de 24 a 25 tablas. `svca_meta.script_aplicado` (esquema aparte) lleva la cuenta de los scripts aplicados.
+- `db/12` (previsto, Sprint 5): tabla `informe_archivo` para guardar el PDF en la base; el modelo pasa de 24 a 25 tablas. Diseño fijado en la Figura 46 corregida: `informe_archivo(id, informe_id UNIQUE → informe, contenido BYTEA, tamano_bytes, creado_en)`; `informe.archivo_pdf` queda como nombre del archivo. `svca_meta.script_aplicado` (esquema aparte) lleva la cuenta de los scripts aplicados.
 - Modelos `.joblib` como adjuntos de GitHub Releases, verificados por SHA-256; siguen fuera del árbol de git.
 - **Arranque de los servicios con fábrica**: `uvicorn --factory svca_<x>.api:crear_app`, no `svca_<x>.api:app` como escribe ADR-0001 (regla 4). Así importar un módulo no lee el entorno. El contrato de ADR-0001 se mantiene: cada servicio arranca solo.
 - **`/v1/salud` amplía el contrato**: parámetro `profundo` y respuesta 503 `BASE_NO_DISPONIBLE`, documentados en los tres YAML.
@@ -80,11 +86,8 @@ Entregable según la Tabla 5: perfil de calidad de los datos, backlog priorizado
 - La Figura 42 muestra al simulador sin interfaz propia y sin conexión a PostgreSQL; aquí expone la API de CU-14 y escribe `escenario_simulacion` y `falla_inyectada`, como indica la Figura 30.
 
 ## Pendientes del documento (no del código)
-- Las correcciones del Word se hacen al final del Sprint 0. Lista completa y priorizada en `docs/correcciones_documento.md`; los puntos de abajo ya están incluidos allí.
-- El documento salta del Capítulo III al Capítulo V; no hay Capítulo IV.
-- La Figura 42 no tiene interfaces para la configuración (CU-13), la simulación (CU-14) ni el inicio de sesión (CU-15).
-- La Figura 32 distingue reglas críticas y de advertencia, pero el texto no dice cuál regla es de cada tipo.
-- La Figura 10 deja sin definir el estado de un pronóstico con 18 a 23 horas observadas.
-- CU-04 permite al coordinador consultar el estado de la red, pero los datos iniciales (`db/10`) no le dan el permiso `consultar_red`.
-- La Figura 17 no dice cómo se declara detectada una falla de ausencia de dato, que no deja mediciones marcadas.
+- Las correcciones del Word se aplicaron el 2026-12-03 (todas menos la 25). Lo que queda del documento:
+- El documento salta del Capítulo III al Capítulo V; no hay Capítulo IV (corrección 25). Se resuelve al escribir el Capítulo IV (implementación, pruebas y resultados) con lo que salga de los Sprints 1 a 6; no conviene renumerar Referencias.
+- La Tabla 14 (fila P-03) sigue diciendo solo "Bandera VÁLIDO, SOSPECHOSO o INVÁLIDO"; la asignación de reglas críticas y de advertencia quedó en el texto de la Figura 32, y la medición sin valor en CU-02 (2c), que son los lugares que pedían las correcciones 18 y 19.
+- El listado de `db/10` del Anexo (3.6.9) no se tocó: el permiso `consultar_red` del coordinador lo da `db/11`, como dice el texto nuevo de 3.6.9 y CU-04. Así `db/01` a `db/10` siguen idénticos a los del repositorio y sus SHA-256 no cambian.
 - Datos: del 2021-08-31 al 2021-11-30 no hay PM10 en ninguna estación (91 días) y faltan meses completos en varias (perfil, sección 5). La partición 2020-2022 / 2023 / 2024 de HU-38 debe tenerlo en cuenta. El README ya se corrigió (S0-2); si el Word también dice 2022-2024 en el alcance, hay que alinearlo.

@@ -11,7 +11,7 @@ Este anexo completa los casos de uso extendidos de la sección 3.2.4. Cada caso 
 | Actor principal | Simulador de estaciones |
 | Precondiciones | Existe un escenario de simulación en ejecución y el simulador tiene una credencial de servicio válida. |
 | Flujo básico | 1. El simulador consulta la hora del servicio de reloj.<br>2. El simulador lee del archivo histórico las mediciones de la última hora.<br>3. El simulador aplica las fallas activas del escenario.<br>4. El simulador envía el lote a la interfaz de recepción.<br>5. El sistema registra cada medición en estado CRUDO.<br>6. El sistema ejecuta la validación del lote (CU-02).<br>7. El sistema responde con el número de mediciones recibidas y duplicadas. |
-| Flujos alternos | 4a. Si el lote no cumple el contrato, el sistema responde con los errores y no registra ninguna medición.<br>5a. Si una medición ya existe para la misma estación, variable y hora, el sistema la cuenta como duplicada y continúa. |
+| Flujos alternos | 4a. Si el lote no cumple el contrato, el sistema responde con los errores y no registra ninguna medición.<br>4b. Si una medición tiene una hora de fin posterior a la del reloj o un valor con más de tres decimales, el lote no cumple el contrato y se aplica 4a. El valor crudo nunca se redondea.<br>5a. Si una medición ya existe para la misma estación, variable y hora, el sistema la cuenta como duplicada y continúa. |
 | Postcondiciones | Las mediciones del lote quedan registradas y validadas. |
 | Requerimientos asociados | RF-01, RF-04, RF-16 |
 
@@ -24,7 +24,7 @@ Fuente: Elaboración propia.
 | Actor principal | Incluido en CU-01 |
 | Precondiciones | Existen mediciones en estado CRUDO. |
 | Flujo básico | 1. El sistema carga los rangos físicos, los periodos de mantenimiento y las horas vecinas de cada serie.<br>2. El sistema aplica las pruebas de rango físico, mantenimiento, valor repetido, cambio brusco y comparación entre estaciones.<br>3. El sistema asigna a cada medición la bandera VÁLIDO, SOSPECHOSO o INVÁLIDO y la regla aplicada.<br>4. El sistema envía a la cola de revisión las mediciones sospechosas.<br>5. El sistema solicita el recálculo de los promedios afectados. |
-| Flujos alternos | 2a. Si la estación está en mantenimiento, la medición queda INVÁLIDO sin aplicar las demás reglas.<br>2b. Si no hay datos de otras estaciones a la misma hora, se omite la comparación entre estaciones y se registra la omisión. |
+| Flujos alternos | 2a. Si la estación está en mantenimiento, la medición queda INVÁLIDO sin aplicar las demás reglas.<br>2b. Si no hay datos de otras estaciones a la misma hora, se omite la comparación entre estaciones y se registra la omisión.<br>2c. Si la medición llega sin valor, queda INVÁLIDO sin aplicar las demás reglas. |
 | Postcondiciones | Ninguna medición del lote queda en estado CRUDO. |
 | Requerimientos asociados | RF-02, RF-04 |
 
@@ -36,7 +36,7 @@ Fuente: Elaboración propia.
 |---|---|
 | Actor principal | Técnico del SVCA |
 | Actores secundarios | Coordinador del SVCA |
-| Precondiciones | El usuario inició sesión con rol de técnico o coordinador. |
+| Precondiciones | El usuario inició sesión con rol de técnico o coordinador, y ambos roles tienen el permiso consultar\_red. |
 | Flujo básico | 1. El usuario abre el tablero de la red.<br>2. El sistema muestra cada estación con su estado, la hora del último dato y la completitud del día y del mes.<br>3. El sistema muestra el número de datos pendientes de revisión.<br>4. El usuario selecciona una estación y un periodo.<br>5. El sistema grafica la serie con la bandera de cada dato. |
 | Flujos alternos | 2a. Si una estación está SIN_TRANSMISION, el sistema la resalta y muestra desde cuándo no transmite.<br>4a. Si el periodo no tiene datos, el sistema lo informa. |
 | Postcondiciones | El usuario conoce el estado de la red sin modificar datos. |

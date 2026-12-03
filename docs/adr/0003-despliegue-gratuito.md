@@ -66,7 +66,7 @@ flowchart LR
 ### Sin disco: dónde va lo que el documento guarda en archivos
 
 - **Modelos** (`version_modelo.ruta_artefacto`): nombre del adjunto en GitHub Releases, que incluye su SHA-256. El servicio lo descarga al arrancar o al activar una versión y rechaza el archivo si el resumen no coincide. En local la misma columna admite una ruta de archivo.
-- **Informes PDF** (`informe.archivo_pdf`): el contenido se guarda en la base, en una tabla nueva `informe_archivo` (`db/12`, Sprint 5), y la columna guarda su identificador. Doce informes al año de menos de 2 MB no pesan en el presupuesto y quedan dentro de la copia de seguridad. Es una desviación del modelo de 24 tablas y va en `docs/correcciones_documento.md`.
+- **Informes PDF** (`informe.archivo_pdf`): el contenido se guarda en la base, en una tabla nueva `informe_archivo` (`db/12`, Sprint 5), con una referencia única a `informe` (`informe_archivo.informe_id`); `archivo_pdf` queda como nombre del archivo para la descarga. Así quedó dibujado en la Figura 46 corregida (2026-12-03). Doce informes al año de menos de 2 MB no pesan en el presupuesto y quedan dentro de la copia de seguridad. Es una desviación del modelo de 24 tablas y va en `docs/correcciones_documento.md`.
 - **Llaves y secretos**: variables de entorno del proveedor. La llave privada de los tokens solo en `nucleo`.
 
 ### Correo de pruebas en la nube

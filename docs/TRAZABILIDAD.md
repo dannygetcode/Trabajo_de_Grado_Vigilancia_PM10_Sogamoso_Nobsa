@@ -1,6 +1,6 @@
 # Trazabilidad: requisito → caso de uso → proceso → dónde se implementa → sprint
 
-Armada con las Tablas 5, 9, 14, 15 y 19 y con las secciones 3.6.6 y 3.6.8 del documento.
+Armada con las Tablas 5, 9, 14, 15 y 19 y con las secciones 3.6.6 a 3.6.9 del documento (versión corregida del 2026-12-03, que ya recoge los tres contenedores, `db/11`, `db/12` y las carpetas nuevas de la Tabla 19).
 Las celdas que el documento no fijaba (RF-12, RF-14, RF-15) se decidieron en el backlog y en los ADR.
 
 | RF | Qué | CU | Proceso | Carpeta | Tablas principales | Sprint |
@@ -16,7 +16,7 @@ Las celdas que el documento no fijaba (RF-12, RF-14, RF-15) se decidieron en el 
 | RF-08 | Pronóstico diario 24 h con intervalo y categoría ICA | CU-07 | P-08 | `servicios/pronostico` | pronostico, valor_pronosticado, version_modelo, ejecucion_ciclo | 4 |
 | RF-09 | Comparar pronóstico con observado | CU-08 | P-09 | `servicios/pronostico`, `web` | valor_pronosticado | 4 |
 | RF-10 | Notificar por correo a salud y gestión del riesgo | CU-09 | P-10 | `servicios/notificaciones` | notificacion, contacto | 5 |
-| RF-11 | Informe mensual en PDF | CU-10 | P-11 | `servicios/notificaciones` | informe | 5 |
+| RF-11 | Informe mensual en PDF | CU-10 | P-11 | `servicios/notificaciones` | informe, informe_archivo | 5 |
 | RF-12 | Exportar datos validados | CU-11 | P-12 | `servicios/ingesta` | v_medicion_valida | 5 |
 | RF-13 | Vista pública con ICA y pronóstico | CU-12 | — | `web` | (lectura) | 5 |
 | RF-14 | Usuarios y roles | CU-13, CU-15 | — | `servicios/ingesta` (sesiones y usuarios), `servicios/comun` (verificación en cada API), `web` | usuario, rol | 1 (tokens) y 2 (usuarios, web) |
@@ -32,7 +32,7 @@ flowchart LR
   S2 --> S4[Sprint 4<br/>pronóstico]
   S3 --> S5[Sprint 5<br/>notificaciones, informe, exportación, vista pública]
   S4 --> S5
-  S5 --> S6[Sprint 6<br/>pruebas, SUS, manuales, despliegue]
+  S5 --> S6[Sprint 6<br/>pruebas, SUS, manuales, despliegue verificado y endurecido]
 ```
 
 Historias por RF y por RNF: tablas al inicio de `docs/backlog.md`. En qué contenedor corre cada carpeta: `servicios/{ingesta,normativo,notificaciones,planificador}` y `simulador/reloj` en `nucleo`; `servicios/pronostico` en `pronostico`; `simulador/estaciones` en `simulador` (ADR-0001).

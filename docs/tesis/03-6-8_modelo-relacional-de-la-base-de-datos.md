@@ -2,7 +2,7 @@
 
 ### 3.6.8 Modelo relacional de la base de datos
 
-El modelo relacional traduce el diagrama de clases a 24 tablas en el esquema svca de PostgreSQL. Las 21 clases se convierten en tablas y tres tablas adicionales resuelven las relaciones de muchos a muchos, que son estacion\_variable, evaluacion\_promedio y declaratoria\_estacion. Las enumeraciones del diagrama de clases se implementan como tipos enumerados, de modo que la base de datos rechaza cualquier estado que no exista en el modelo. La Tabla 18 resume cada tabla y sus relaciones.
+El modelo relacional traduce el diagrama de clases a 25 tablas en el esquema svca de PostgreSQL. Las 21 clases se convierten en tablas, tres tablas adicionales resuelven las relaciones de muchos a muchos, que son estacion\_variable, evaluacion\_promedio y declaratoria\_estacion, y la tabla informe\_archivo guarda el contenido del PDF de cada informe mensual, porque el despliegue en la nube no tiene disco persistente. Las enumeraciones del diagrama de clases se implementan como tipos enumerados, de modo que la base de datos rechaza cualquier estado que no exista en el modelo. La Tabla 18 resume cada tabla y sus relaciones.
 
 **Tabla** **18.** *Tablas del modelo relacional*
 
@@ -33,6 +33,7 @@ El modelo relacional traduce el diagrama de clases a 24 tablas en el esquema svc
 | contacto               | Difusión         | Destinatarios de las notificaciones            | —                                           |
 | notificacion           | Difusión         | Mensajes enviados y su estado                  | contacto, declaratoria, pronostico          |
 | informe                | Difusión         | Informes mensuales en PDF                      | usuario                                     |
+| informe\_archivo        | Difusión         | Contenido del PDF de cada informe              | informe                                     |
 
 Fuente: Elaboración propia.
 

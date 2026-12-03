@@ -30,7 +30,7 @@ La Figura 7 describe el ciclo de vida de una medición. Toda medición entra al 
 
 Fuente: Elaboración propia.
 
-La Figura 8 describe la declaratoria. Empieza como PROPUESTA cuando una evaluación normativa o un pronóstico supera el umbral. Si el coordinador la confirma con soporte técnico, pasa a CONFIRMADA y el sistema notifica a los contactos. Si la descarta con una justificación, queda en DESCARTADA y no se notifica a nadie. Mientras está confirmada, un aumento del nivel actualiza la declaratoria y genera una nueva notificación. Pasa a CERRADA cuando la evaluación horaria indica que las condiciones que la originaron dejaron de cumplirse.
+La Figura 8 describe la declaratoria. Empieza como PROPUESTA cuando una evaluación normativa o un pronóstico supera el umbral. Si el coordinador la confirma con soporte técnico, pasa a CONFIRMADA y el sistema notifica a los contactos. Si la descarta con una justificación, queda en DESCARTADA y no se notifica a nadie. Mientras está confirmada, un aumento del nivel actualiza la declaratoria y genera una nueva notificación, mientras que una baja de nivel sin que cesen las condiciones no modifica la declaratoria. Pasa a CERRADA cuando la evaluación horaria indica que las condiciones que la originaron dejaron de cumplirse.
 
 **Figura** **8.** *Diagrama de estados de la clase Declaratoria*
 
@@ -46,7 +46,7 @@ La Figura 9 muestra los estados de una estación. Una estación registrada queda
 
 Fuente: Elaboración propia.
 
-La Figura 10 sigue un pronóstico desde su emisión. Se guarda como EMITIDO junto con la versión del modelo y la ejecución que lo produjo. Con el primer valor observado pasa a EN\_SEGUIMIENTO, y cada nuevo valor calcula el error de esa hora. Al vencer el horizonte de 24 horas queda EVALUADO si todas las horas tienen observación, o INCOMPLETO si hay menos de 18, que es el mismo criterio de 75 % que se aplica a los promedios.
+La Figura 10 sigue un pronóstico desde su emisión. Se guarda como EMITIDO junto con la versión del modelo y la ejecución que lo produjo. Con el primer valor observado pasa a EN\_SEGUIMIENTO, y cada nuevo valor calcula el error de esa hora. Al vencer el horizonte de 24 horas queda EVALUADO si tiene 18 o más horas observadas, o INCOMPLETO si tiene menos de 18, que es el mismo criterio de 75 % que se aplica a los promedios.
 
 **Figura** **10.** *Diagrama de estados de la clase Pronóstico*
 
@@ -102,7 +102,7 @@ La Figura 16 describe un escenario de simulación. Se crea CONFIGURADO con el pe
 
 Fuente: Elaboración propia.
 
-La Figura 17 muestra el ciclo de una falla inyectada, que es la base para medir las reglas de validación. La falla queda PROGRAMADA al configurar el escenario y pasa a INYECTADA cuando el reloj llega a su inicio y el simulador altera las mediciones. Al terminar queda DETECTADA si alguna medición alterada fue marcada como SOSPECHOSO o INVALIDO, y NO\_DETECTADA en caso contrario.
+La Figura 17 muestra el ciclo de una falla inyectada, que es la base para medir las reglas de validación. La falla queda PROGRAMADA al configurar el escenario y pasa a INYECTADA cuando el reloj llega a su inicio y el simulador altera las mediciones. Al terminar queda DETECTADA si alguna medición alterada fue marcada como SOSPECHOSO o INVALIDO, y NO\_DETECTADA en caso contrario. Una falla de ausencia de dato no deja mediciones marcadas, así que queda DETECTADA si la estación pasó a SIN\_TRANSMISION durante el intervalo de la falla.
 
 **Figura** **17.** *Diagrama de estados de la clase FallaInyectada*
 
